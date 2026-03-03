@@ -1,0 +1,100 @@
+:root {
+    --cream: #F9F5F0;
+    --sun-yellow: #FFD27D;
+    --soft-pink: #FFB7B2;
+    --forest-green: #A8E6CF;
+    --deep-blue: #4E598C;
+    --clay-shadow: rgba(168, 140, 110, 0.15);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--deep-blue);
+    background-color: #f7f7f7;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.section.hidden {
+    display: none;
+}
+
+.bg-cream { background-color: var(--cream); }
+.text-deep-blue { color: var(--deep-blue); }
+.bg-sun-yellow { background-color: var(--sun-yellow); }
+
+.shadow-clay {
+    box-shadow: 0 15px 35px var(--clay-shadow);
+}
+
+.clay-btn-primary {
+    background-color: var(--sun-yellow);
+    border-radius: 20px;
+    box-shadow: 0 6px 0 #EAB755, 0 12px 20px var(--clay-shadow);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: var(--deep-blue);
+}
+
+.clay-btn-primary:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #EAB755, 0 6px 10px var(--clay-shadow);
+}
+
+.quiz-option {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 2px solid #F5F1EB;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.quiz-option:active {
+    background-color: #FFFDF8;
+    transform: scale(0.98);
+    border-color: var(--sun-yellow);
+}
+
+.glass-card {
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.tag {
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+#capture-area {
+    width: 100%;
+    min-height: 100%;
+    position: relative;
+    padding-bottom: 20px;
+    background-color: var(--cream);
+}
+
+h1, h2, h3 {
+    letter-spacing: -0.02em;
+}
+
+/* For Screenshot Quality */
+#export-image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+::-webkit-scrollbar {
+    width: 0px;
+}

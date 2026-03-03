@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>宠物人格原型测试 | Pet Personality Archetype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-cream overflow-x-hidden">
+    <div id="app" class="relative min-h-screen max-w-md mx-auto shadow-2xl bg-white overflow-hidden">
+        
+        <!-- Section: Landing -->
+        <section id="landing" class="section active flex flex-col items-center p-8 text-center">
+            <div class="w-full pt-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-deep-blue/5 rounded-full mb-4">
+                    <span class="text-[10px] font-bold text-deep-blue tracking-widest uppercase italic">Scientific Observation Model</span>
+                </div>
+                <h1 class="text-4xl font-black text-deep-blue mb-2 tracking-tight">宠物人格原型测试</h1>
+                <p class="text-slate-500 font-medium text-sm mb-6">探寻毛孩子灵魂深处的本真底色</p>
+                
+                <div class="rounded-3xl overflow-hidden shadow-clay mb-8 relative group">
+                    <img id="pet-preview" src="https://r2-bucket.flowith.net/f/e5a62f094ad4a91f/cute_pets_claymorphism_portrait_index_0%401376x768.jpeg" alt="Pet Portrait" class="w-full object-cover aspect-[4/3]">
+                    <label for="pet-upload" class="absolute bottom-4 right-4 bg-white/90 p-3 rounded-full shadow-lg cursor-pointer hover:scale-110 transition-transform">
+                        <i data-lucide="camera" class="text-deep-blue w-5 h-5"></i>
+                        <input type="file" id="pet-upload" accept="image/*" class="hidden">
+                    </label>
+                </div>
+
+                <!-- Theory Cards -->
+                <div class="grid grid-cols-2 gap-3 mb-8">
+                    <div class="bg-slate-50 p-3 rounded-2xl text-left">
+                        <h4 class="text-[11px] font-bold text-deep-blue mb-1 flex items-center gap-1">
+                            <i data-lucide="brain" class="w-3 h-3"></i> Big Five 理论
+                        </h4>
+                        <p class="text-[10px] text-slate-400 leading-tight">基于大五人格模型定制的行为分析维度</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl text-left">
+                        <h4 class="text-[11px] font-bold text-deep-blue mb-1 flex items-center gap-1">
+                            <i data-lucide="heart" class="w-3 h-3"></i> 依恋理论
+                        </h4>
+                        <p class="text-[10px] text-slate-400 leading-tight">深度解析宠物对主人的安全感与信任连接</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="w-full mt-auto pb-6">
+                <button id="start-btn" class="clay-btn-primary w-full py-4 text-lg font-bold flex items-center justify-center gap-2 group">
+                    即刻探索
+                    <i data-lucide="chevron-right" class="group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <p class="text-[10px] text-slate-400 mt-4 italic text-center">已有 12,490+ 位宠物主完成科学测评</p>
+            </div>
+        </section>
+
+        <!-- Section: Quiz -->
+        <section id="quiz" class="section hidden p-6">
+            <div class="flex items-center justify-between mb-8">
+                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden mr-4">
+                    <div id="progress-bar" class="h-full bg-sun-yellow transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <span id="progress-text" class="text-sm font-bold text-slate-400 whitespace-nowrap">1 / 12</span>
+            </div>
+            <div id="question-container" class="mt-10"></div>
+        </section>
+
+        <!-- Section: Loading -->
+        <section id="transition" class="section hidden flex flex-col items-center justify-center p-8 bg-cream">
+            <div class="loader-icon mb-6">
+                <i data-lucide="paw-print" class="w-16 h-16 text-sun-yellow animate-bounce"></i>
+            </div>
+            <p id="loading-text" class="text-lg font-medium text-slate-600">正在匹配心理学模型...</p>
+        </section>
+
+        <!-- Section: Result -->
+        <section id="result" class="section hidden p-0 bg-cream">
+            <div id="result-scroll-area" class="h-full overflow-y-auto pb-24">
+                <div id="capture-area" class="bg-cream">
+                    <!-- Result content injected by report_generator.js -->
+                </div>
+            </div>
+            
+            <!-- Bottom Action Bar -->
+            <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-4 bg-white/80 backdrop-blur-md flex gap-4 z-50 border-t border-slate-100">
+                <button id="export-btn" class="clay-btn-primary w-full py-4 font-bold flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="download" class="w-5 h-5"></i> 保存高清人格海报
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Export Overlay -->
+    <div id="export-overlay" class="fixed inset-0 bg-black/90 z-[100] hidden flex flex-col items-center justify-center p-6">
+        <p class="text-white mb-4 font-bold">长按图片保存并分享</p>
+        <div id="export-image-container" class="w-full max-h-[80vh] overflow-y-auto rounded-3xl shadow-2xl bg-white border-4 border-white">
+            <!-- Canvas image will be inserted here -->
+        </div>
+        <button id="close-export" class="mt-6 text-white/70 underline px-6 py-2">返回继续查看</button>
+    </div>
+
+    <script type="module" src="logic.js"></script>
+</body>
+</html>
