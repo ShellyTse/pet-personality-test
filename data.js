@@ -42,7 +42,7 @@ export const questions = [
       { text: "表现得非常委屈，甚至挡在门口不让走", dim: "A", val: 1 },
       { text: "看你一眼，继续睡它的午觉", dim: "A", val: 0 }
   ]},
-  { id: 11, text: "你下家回家打开门的那一刻？", options: [
+  { id: 11, text: "你下班回家打开门的那一刻？", options: [
       { text: "疯狂欢迎，仿佛分开了半个世纪", dim: "A", val: 1 },
       { text: "悠闲地伸个懒腰，慢吞吞地过来巡视", dim: "A", val: 0 }
   ]},
